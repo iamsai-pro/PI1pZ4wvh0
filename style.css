@@ -1,0 +1,122 @@
+
+body {
+  margin: 0;
+  font-family: 'Geneva', 'Verdana', sans-serif;
+  background-color: #c0c0c0; /* Classic Mac OS light gray */
+  overflow: hidden; /* Prevent scrollbars on body */
+  color: #000;
+}
+
+#desktop {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.window {
+  position: absolute;
+  border: 2px solid #fff;
+  border-right-color: #000;
+  border-bottom-color: #000;
+  background-color: #e0e0e0; /* Platinum-like background */
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4); /* Soft shadow */
+  border-radius: 5px; /* Subtle rounded corners */
+  min-width: 250px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+}
+
+.window.active {
+  z-index: 1001; /* Ensure active window is on top */
+}
+
+.title-bar {
+  background-color: #d0d0d0; /* Slightly darker title bar */
+  padding: 4px 5px;
+  display: flex;
+  align-items: center;
+  cursor: move; /* Indicate draggable */
+  user-select: none;
+  border-top-left-radius: 3px;
+  border-top-right-radius: 3px;
+  border-bottom: 1px solid #fff; /* Separator line */
+}
+
+.title-text {
+  flex-grow: 1;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  color: #333;
+}
+
+.title-bar-button {
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  margin-right: 5px;
+  background-color: #e0e0e0; /* Default button color */
+  border: 1px solid #fff;
+  border-right-color: #000;
+  border-bottom-color: #000;
+  box-shadow: inset 1px 1px 0px #eee;
+}
+
+.title-bar-button.close-button {
+  background-color: #ff5f57; /* Red for close button */
+}
+
+.window-content {
+  padding: 15px;
+  flex-grow: 1;
+  overflow-y: auto; /* Scroll if content overflows */
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.window-content h1, .window-content h2, .window-content h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+.window-content ul {
+  padding-left: 20px;
+}
+
+#footer .window-content {
+  padding: 8px 10px;
+  font-size: 11px;
+  background-color: #d0d0d0; /* Footer background */
+  border-bottom-left-radius: 3px;
+  border-bottom-right-radius: 3px;
+  text-align: center;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 767px) {
+  .window {
+    width: calc(100% - 20px); /* Slightly less than full width */
+    left: 10px !important; /* Override inline styles for consistency */
+    min-width: unset;
+    min-height: unset;
+  }
+  .title-bar {
+      padding: 3px 4px;
+  }
+  .title-text {
+      font-size: 12px;
+  }
+  .title-bar-button {
+      width: 14px;
+      height: 14px;
+      border-radius: 7px;
+  }
+  .window-content {
+      padding: 10px;
+      font-size: 12px;
+  }
+  #footer {
+      display: none; /* Hide footer on small screens or adjust as needed */
+  }
+}
