@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Classic Mac OS Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="desktop">
+    <div class="window" id="about-window" style="top: 50px; left: 50px;">
+      <div class="title-bar">
+        <div class="title-bar-button close-button"></div>
+        <div class="title-text">Welcome / About</div>
+      </div>
+      <div class="window-content">
+        <h1>Satoshi Nakamoto</h1>
+        <p>satoshin@gmx.com</p>
+        <p>www.bitcoin.org</p>
+        <p>A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution. Digital signatures provide part of the solution, but the main benefits are lost if a trusted third party is still required to prevent double-spending. We propose a solution to the double-spending problem using a peer-to-peer network.</p>
+      </div>
+    </div>
+
+    <div class="window" id="skills-window" style="top: 150px; left: 150px;">
+      <div class="title-bar">
+        <div class="title-bar-button close-button"></div>
+        <div class="title-text">Skills</div>
+      </div>
+      <div class="window-content">
+        <ul>
+          <li>Cryptography</li>
+          <li>Peer-to-Peer Networking</li>
+          <li>Distributed Systems</li>
+          <li>Blockchain Technology</li>
+          <li>Proof-of-Work</li>
+          <li>Digital Signatures</li>
+          <li>Transaction Processing</li>
+          <li>Network Protocol Design</li>
+          <li>Algorithm Design</li>
+          <li>Probability Theory</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="window" id="projects-window" style="top: 250px; left: 250px;">
+      <div class="title-bar">
+        <div class="title-bar-button close-button"></div>
+        <div class="title-text">Projects</div>
+      </div>
+      <div class="window-content">
+        <h2>Bitcoin: A Peer-to-Peer Electronic Cash System</h2>
+        <p>Authored the whitepaper outlining a decentralized digital currency system.</p>
+        <ul>
+          <li>Proposed a solution to the double-spending problem using a peer-to-peer network and proof-of-work.</li>
+          <li>Described the network structure, transaction format, and incentive mechanisms.</li>
+          <li>Addressed concerns regarding privacy, scalability, and security.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="window" id="experience-window" style="top: 350px; left: 350px;">
+      <div class="title-bar">
+        <div class="title-bar-button close-button"></div>
+        <div class="title-text">Experience</div>
+      </div>
+      <div class="window-content">
+        <p>Information on experience is not available in the provided text.</p>
+      </div>
+    </div>
+
+    <div class="window" id="education-window" style="top: 450px; left: 450px;">
+      <div class="title-bar">
+        <div class="title-bar-button close-button"></div>
+        <div class="title-text">Education</div>
+      </div>
+      <div class="window-content">
+        <p>Information on education is not available in the provided text.</p>
+      </div>
+    </div>
+
+    <div class="window" id="contact-window" style="top: 550px; left: 550px;">
+      <div class="title-bar">
+        <div class="title-bar-button close-button"></div>
+        <div class="title-text">Contact</div>
+      </div>
+      <div class="window-content">
+        <p><strong>Email:</strong> satoshin@gmx.com</p>
+        <p><strong>Website:</strong> www.bitcoin.org</p>
+      </div>
+    </div>
+
+    <div id="footer" class="window" style="top: 650px; left: 50px;">
+      <div class="title-bar">
+        <div class="title-bar-button close-button"></div>
+        <div class="title-text">System Resources</div>
+      </div>
+      <div class="window-content">
+        <p>CPU: 99% | Memory: 128MB | Disk Space: 10GB</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeWindow = null;
+    let dragOffsetX, dragOffsetY;
+    let zIndexCounter = 1000;
+
+    document.addEventListener('mousedown', function(e) {
+      const window = e.target.closest('.window');
+      if (!window) return;
+
+      if (e.target.classList.contains('title-bar-button')) {
+        window.style.display = 'none';
+        return;
+      }
+
+      if (activeWindow && activeWindow !== window) {
+        activeWindow.style.zIndex = zIndexCounter++;
+        activeWindow.classList.remove('active');
+      }
+
+      activeWindow = window;
+      activeWindow.classList.add('active');
+      activeWindow.style.zIndex = zIndexCounter++;
+
+      const titleBar = window.querySelector('.title-bar');
+      if (e.target.closest('.title-bar')) {
+        dragOffsetX = e.clientX - window.getBoundingClientRect().left;
+        dragOffsetY = e.clientY - window.getBoundingClientRect().top;
+
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
+      }
+    });
+
+    function onMouseMove(e) {
+      if (!activeWindow) return;
+      activeWindow.style.left = (e.clientX - dragOffsetX) + 'px';
+      activeWindow.style.top = (e.clientY - dragOffsetY) + 'px';
+    }
+
+    function onMouseUp() {
+      document.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseup', onMouseUp);
+    }
+
+    // Initial z-index and focus for windows
+    document.querySelectorAll('.window').forEach(win => {
+      win.style.zIndex = zIndexCounter++;
+    });
+
+    // Handle mobile stacking
+    const desktop = document.getElementById('desktop');
+    function adjustForMobile() {
+        if (window.innerWidth < 768) {
+            const windows = Array.from(desktop.querySelectorAll('.window'));
+            windows.forEach((win, index) => {
+                win.style.top = `${index * 40 + 20}px`;
+                win.style.left = '10px';
+            });
+        } else {
+            // Reset to default if screen is wider
+            document.getElementById('about-window').style.top = '50px';
+            document.getElementById('about-window').style.left = '50px';
+            document.getElementById('skills-window').style.top = '150px';
+            document.getElementById('skills-window').style.left = '150px';
+            document.getElementById('projects-window').style.top = '250px';
+            document.getElementById('projects-window').style.left = '250px';
+            document.getElementById('experience-window').style.top = '350px';
+            document.getElementById('experience-window').style.left = '350px';
+            document.getElementById('education-window').style.top = '450px';
+            document.getElementById('education-window').style.left = '450px';
+            document.getElementById('contact-window').style.top = '550px';
+            document.getElementById('contact-window').style.left = '550px';
+            document.getElementById('footer').style.top = '650px';
+            document.getElementById('footer').style.left = '50px';
+        }
+    }
+
+    window.addEventListener('resize', adjustForMobile);
+    adjustForMobile(); // Initial call
+
+  </script>
+
+</body>
+</html>
